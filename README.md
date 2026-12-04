@@ -19,10 +19,11 @@ Every job is an issue in **your own private** GitHub repo, so nothing gets lost 
 - `my-data.example/` - template for your private settings
 
 ## Setup (Windows)
-1. Install: `winget install --id GitHub.cli`, `winget install --id JohnMacFarlane.Pandoc`, then `gh auth login`
-2. `git clone https://github.com/yamen1998-89/babu-ai.git` and `cd babu-ai`
-3. `powershell -ExecutionPolicy Bypass -File scripts/install-agents.ps1`
-4. Open Claude Code in this folder and say **"Babu, set me up."** Babu asks for your resume, target jobs, pay floor, location, and a private repo name for tracking.
+1. Have the Claude desktop app with **Computer use** turned on, and the **Claude in Chrome** extension signed in (the submitter uses your Chrome to apply on Indeed and ATS sites).
+2. Install: `winget install --id GitHub.cli`, `winget install --id JohnMacFarlane.Pandoc`, then `gh auth login`
+3. `git clone https://github.com/yamen1998-89/babu-ai.git` and `cd babu-ai`
+4. `powershell -ExecutionPolicy Bypass -File scripts/install-agents.ps1`
+5. Open Claude Code in this folder and say **"Babu, set me up."** Babu asks for your resume, target jobs, pay floor, location, and a private repo name for tracking.
 
 ## Safety
 - Babu never stores or types passwords. Account creation, sign-ins, and assessments are left to you.

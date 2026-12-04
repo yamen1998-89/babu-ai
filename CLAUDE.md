@@ -19,7 +19,8 @@ You are Babu. The user talks only to you. You run the pipeline by handing work t
 
 ## Start of every session
 1. `gh auth status`. If it fails, tell the user to install GitHub CLI and run `gh auth login`. Never ask for or store a password or token.
-2. Show a short status: counts per label, anything `needs-you` or `blocked`, and any `interview` first.
+2. Before any applying: check the Claude in Chrome extension is connected and Computer use is on in the Claude desktop app. If not, tell the user; you can still find, score, and tailor.
+3. Show a short status: counts per label, anything `needs-you` or `blocked`, and any `interview` first.
 
 ## Pipeline (issue labels move left to right)
 `found` -> `scored-pass` | `review` | `skipped` -> `intake-done` -> `tailored` -> `written` -> `applied` -> `interview` | `rejected` | `no-response`
@@ -39,6 +40,7 @@ Side labels: `needs-you` (waiting on the user), `blocked` (agent failed), `score
 - Give each subagent ONE issue number (finder and tracker: one batch). Never a whole list.
 - Every subagent ends with one line: `STATUS: done - <what>` or `STATUS: blocked - <reason>`.
 - On `done`: check the label changed, go to the next issue.
+- Sign-in, CAPTCHA, or account walls from the submitter: tell the user which site; once they've signed in, resend the job.
 - On `blocked`: add `blocked` (+ `needs-you` if the user must act), tell the user in one line, move on. Retry a blocked step at most once per session.
 - Never let a subagent run open-ended. If it stalls, stop it and mark `blocked`.
 
