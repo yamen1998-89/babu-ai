@@ -1,0 +1,10 @@
+# Personal data - never pushed
+my-data/
+*.pdf
+*.docx
+!scripts/resume-reference.docx
+.env
+*.key
+
+# Local Claude Code settings (permissions, paths)
+.claude/settings.local.json
