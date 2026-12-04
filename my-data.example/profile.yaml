@@ -1,0 +1,24 @@
+# Copy this folder to my-data/ (Babu does it on first run). my-data/ is never pushed to GitHub.
+name: Your Name
+location: City, ST 00000
+remote_ok: true
+max_commute_miles: 30
+salary_floor: 50000          # yearly; hourly pay is converted at 2,080 hours
+job_types: [fulltime]
+exclude: [sales]             # job categories to skip (rubric.yaml has the "sales" keyword list)
+max_years_required: 3
+degree: ""                   # e.g. "high school", "BA Business"
+
+tracker_repo: yourname/job-tracker   # your PRIVATE GitHub repo; issues only, no files
+
+# Titles to search for. These also score highest.
+strong_titles:
+  - Data Analyst
+  - Customer Success Specialist
+
+# Skills that appear on your resume (gatekeeper counts matches)
+skills:
+  - SQL
+  - Excel
+
+domain_bonus_keywords: [healthcare, insurance]
