@@ -1,0 +1,83 @@
+# Babu AI - gatekeeper rubric (public: no personal data here)
+# Personal values (salary floor, location, skills, excluded job types) come from my-data/profile.yaml
+
+hard_filters:
+  # Any one of these = label "skipped", no scoring
+  sales_role:
+    description: Job whose main duty is selling or carrying a quota. Applies only if profile.exclude includes "sales"
+    title_keywords:
+      - sales representative
+      - sales rep
+      - sales associate
+      - sales consultant
+      - account executive
+      - sales development
+      - business development representative
+      - sdr
+      - bdr
+      - inside sales
+      - outside sales
+      - territory manager
+      - insurance agent
+      - insurance producer
+      - licensed agent
+      - loan officer
+      - closer
+      - appointment setter
+    description_signals:
+      - commission only
+      - commission-only
+      - 1099
+      - uncapped commission
+      - quota
+      - cold calling
+    allowed_exceptions:
+      # Titles that contain "sales" but are operations/analysis, not selling
+      - sales operations
+      - sales ops
+      - sales analyst
+      - sales enablement
+      - revenue operations
+      - sales support coordinator
+  salary_below_floor:
+    description: Top of posted pay range is below profile.salary_floor
+    hourly_to_annual_multiplier: 2080   # $24.04/hr = $50,000/yr
+  already_applied:
+    description: An issue for the same company + role already exists (open or closed)
+  location:
+    description: Not remote and not within profile.max_commute_miles
+  clearance_required:
+    description: Posting requires an active security clearance
+
+flags:
+  # These don't skip; they send the job to label "review" for the user to decide
+  salary_straddles_floor: Posted range starts below the floor but tops out at or above it
+  salary_not_listed: No pay listed - ask during intake
+  part_time_or_contract: Not full-time W-2
+  sales_adjacent: Title ambiguous (e.g. "Business Development Analyst", "Account Manager")
+  needs_account: ATS requires creating an account (Workday, iCIMS, UltiPro, Taleo, SuccessFactors)
+
+score_weights:   # 0-10 scale
+  title_fit:
+    strong_match: 3      # title matches a profile.strong_titles entry
+    related: 1
+  skills_overlap:
+    per_skill: 0.5      # each profile.skills item found in the job description
+    max: 3
+  domain_bonus: 2        # insurance, healthcare, health plan, CRM-heavy
+  level:
+    entry_or_I: 1
+    years_required_over_limit: -2   # more than profile.max_years_required
+  degree_required: -1    # bachelor's "required" (not "preferred")
+  freshness:
+    posted_14_days_or_less: 1
+    posted_over_30_days: -1
+  pay:
+    above_70k: 1
+
+thresholds:
+  advance: 7       # label "scored-pass" -> goes to intake
+  review: 5        # 5-6.5 -> label "review"
+  # below 5 -> label "skipped"
+
+daily_cap: 5       # max applications advanced per day
